@@ -267,37 +267,6 @@
         "type": "github"
       }
     },
-    "launcher": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-P3Z9kAfp/BXXrybHzsRL+Urj1K6IL59pWIlPBjJsFp4=",
-        "type": "file",
-        "url": "https://dl.llaun.ch/legacy/bootstrap"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://dl.llaun.ch/legacy/bootstrap"
-      }
-    },
-    "llauncher": {
-      "inputs": {
-        "launcher": "launcher",
-        "nixpkgs": "nixpkgs"
-      },
-      "locked": {
-        "lastModified": 1787153797,
-        "narHash": "sha256-WkqYLcbiJ8+xL8kF6i73R79ysqFjbzlv8WBfxH03xIo=",
-        "owner": "Uberch",
-        "repo": "LegacyLauncherNixpkg",
-        "rev": "13fd8203310a72cf3dae0f27c00cc82a0d070e6c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Uberch",
-        "repo": "LegacyLauncherNixpkg",
-        "type": "github"
-      }
-    },
     "mnw": {
       "locked": {
         "lastModified": 1780772958,
@@ -335,23 +304,27 @@
         "type": "github"
       }
     },
-    "nixpkgs": {
+    "nix-minecraft-forge": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1787070829,
-        "narHash": "sha256-vXNVDVtvfiQuXthP0NHPFdNvvMTkGpx0UP8oddIWbNk=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "0ae2bc1419c3f345984c2629e72e7a631820fa4d",
+        "lastModified": 1789563795,
+        "narHash": "sha256-uUpuwt6ISMTnwbYdHcnj0V8vcPi6dzsOGWiKRW3ME9U=",
+        "owner": "snylonue",
+        "repo": "nix-forge",
+        "rev": "e28f7f466d92f120e8c7fc2d59b88d08f233d6f1",
         "type": "github"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
+        "owner": "snylonue",
+        "repo": "nix-forge",
         "type": "github"
       }
     },
-    "nixpkgs_2": {
+    "nixpkgs": {
       "locked": {
         "lastModified": 1789459628,
         "narHash": "sha256-JOaadoI/IC9qEvwlnjwAhwdcWkCDqEeOJ+cOtUH/8RQ=",
@@ -367,7 +340,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_3": {
+    "nixpkgs_2": {
       "locked": {
         "lastModified": 1789114715,
         "narHash": "sha256-ugpsyk3NM2s87vXfUiIIiibbJ4Pp0JPS5p/3mfs+q+c=",
@@ -386,7 +359,7 @@
     "nixvim": {
       "inputs": {
         "flake-parts": "flake-parts_2",
-        "nixpkgs": "nixpkgs_3",
+        "nixpkgs": "nixpkgs_2",
         "systems": "systems_2"
       },
       "locked": {
@@ -457,9 +430,9 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
-        "llauncher": "llauncher",
         "nix-minecraft": "nix-minecraft",
-        "nixpkgs": "nixpkgs_2",
+        "nix-minecraft-forge": "nix-minecraft-forge",
+        "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
         "nvf": "nvf",
         "sops-nix": "sops-nix",

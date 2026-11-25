@@ -20,6 +20,16 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
+		# Minecraft servers (Yay)
+		nix-minecraft = {
+			url = "github:Infinidoge/nix-minecraft";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+		nix-minecraft-forge = {
+			url = "github:snylonue/nix-forge";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+
 		# Other
 		home-manager = {
 			url = "github:nix-community/home-manager/release-26.05";
@@ -37,11 +47,6 @@
 			url = "github:Mic92/sops-nix";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
-		nix-minecraft = {
-			url = "github:Infinidoge/nix-minecraft";
-			inputs.nixpkgs.follows = "nixpkgs";
-		};
-		llauncher.url = "github:Uberch/LegacyLauncherNixpkg";
 	};
 
 	outputs = inputs:
