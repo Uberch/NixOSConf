@@ -6,17 +6,16 @@ _: {
 			];
 			file.".pi/agent/models.json".text = builtins.toJSON {
 				providers = {
-					ollama = {
+					circus = {
 						api = "openai-completions";
 						apiKey = "ollama";
 						authHeader = false;
-						baseUrl = "http://127.0.0.1:11434/v1";
+						baseUrl = "http://circus:11434/v1";
 						models = [
 							{
-								id = "qwen2.5-coder:7b";
-								name = "ollama/qwen";
+								id = "qwen3.5:35b-a3b-q4_K_M";
+								name = "Qwen 3.5 MoE 35B";
 								reasoning = false;
-								contextWindow = 128000;
 							}
 						];
 					};

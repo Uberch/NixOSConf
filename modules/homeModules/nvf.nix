@@ -158,6 +158,8 @@
 							diagnosticMode = "workspace";
 						};
 					};
+
+					"haskell-language-server".enable = true;
 				};
 			};
 
@@ -190,6 +192,12 @@
 				python = {
 					enable = true;
 					format.enable = false;
+					lsp.enable = true;
+				};
+
+				haskell = {
+					enable = true;
+					format.enable = true;
 					lsp.enable = true;
 				};
 			};

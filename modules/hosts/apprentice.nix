@@ -14,7 +14,6 @@
 			bash
 			bluetooth
 			git
-			pozor
 			pkgs
 			kanata
 			neovim
