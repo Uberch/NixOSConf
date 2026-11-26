@@ -1,12 +1,38 @@
 { inputs, self, ... }: {
 	flake.nixosModules = {
-		minecraft-TFG = {
-			imports = [
-				self.nixosModules.minecraft-basic
-			];
-			services.minecraft-servers.servers.TFG = {
-				enable = false;
-				# WIP
+		minecraft-tfg = { pkgs, ... }: let
+			server = "/srv/minecraft/tfg";
+			java = pkgs.temurin-bin-17;
+		in {
+			users = {
+				users.minecraft = {
+					isSystemUser = true;
+					group = "minecraft";
+					home = "/srv/minecraft";
+				};
+				groups.minecraft = {};
+			};
+			networking.firewall.allowedTCPPorts = [ 10000 ];
+			systemd.services.minecraft-servers-tfg = {
+				description = "TerraFirmaGreg Modern";
+				after = [ "network.target" ];
+				wantedBy = [ "multi-user.target" ];
+				
+				serviceConfig = {
+					User = "minecraft";
+					Group = "minecraft";
+					WorkingDirectory = server;
+					Restart = "on-failure";
+					RestartSec = "10s";
+					TimeoutStopSec = "120";
+
+					ExecStart = ''
+						${java}/bin/java \
+							-Xmx8G -Xms1024M \
+							-jar minecraft_server.jar \
+							nogui
+					'';
+				};
 			};
 		};
 
@@ -48,7 +74,10 @@
 			imports = [
 				inputs.nix-minecraft.nixosModules.minecraft-servers
 			];
-			nixpkgs.overlays = [ inputs.nix-minecraft.overlay ];
+			nixpkgs.overlays = [
+				inputs.nix-minecraft.overlay
+				inputs.nix-minecraft-forge.overlays.forge-servers
+			];
 
 			services.minecraft-servers = {
 				enable = true;
