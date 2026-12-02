@@ -6,11 +6,12 @@
 				"tailscale-env" = {
 					path = "/run/secrets/tailscale-env";
 					content = ''
-						TS_LOGIN_SERVER="${config.sops.placeholder.vpnUrl}"
+						TS_LOGIN_SERVER="${config.sops.placeholder.headscaleUrl}"
 					'';
 				};
 			};
 		};
+
 		tailscale = { config, ... }: {
 			imports = [ self.nixosModules.sops-tailscale ];
 			networking.firewall = {
@@ -24,6 +25,7 @@
 				authKeyFile = config.sops.secrets.headscaleKey.path;
 				extraUpFlags = [
 					"--accept-dns"
+					"--reset"
 				];
 				authKeyParameters ={
 					preauthorized = true;

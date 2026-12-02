@@ -13,21 +13,20 @@
 			age.keyFile = "/var/lib/sops-nix/key.txt";
 
 			secrets = {
-				vpnUrl = {};
-				vpnIp = {};
-				temkaIp = {};
+				vpsIp = {};
+				headscaleUrl = {};
 				headscalePort = {};
 				headscaleKey = {};
-				runnerToken = {};
 
 				wifi_env = {
 					format = "yaml";
 				};
+
 				# SSH keys
 				sshk_archive = {};
 				sshk_github = {};
-				sshk_vpn = {};
-				sshk_temka = {};
+				sshk_vps = {};
+
 				# Password hashes
 				pswdhs_root = {
 					neededForUsers = true;
