@@ -7,28 +7,15 @@
 			hyprlandInput
 			hyprlandKeymaps
 			hyprlandMisc
-			hyprlandRofi
-			hyprlandWaybar
 			hyprlandWindowrules
+			rofi
+			waybar
+			utils
 		];
 		home.packages = with pkgs; [
-			# Nerd Fonts (Recommended for icons/terminals)
-			nerd-fonts.fira-code
-			nerd-fonts.droid-sans-mono
-			nerd-fonts.hack
-			
-			# Standard fonts
-			noto-fonts
-			noto-fonts-color-emoji
-			font-awesome
-
-			pavucontrol
 			brightnessctl
 			playerctl
-			
-			thunderbird
 		];
-		fonts.fontconfig.enable = true;
 
 		programs.bash.bashrcExtra = ''
 			set -o vi
@@ -38,34 +25,12 @@
 			fi
 		'';
 
-		services = {
-			batsignal = {
-				enable = true;
-				extraArgs = [
-					"-p"
-					"-f 80"
-					"-F 'Hare kachat'"
-					"-w 20"
-					"-W 'Smotri'"
-					"-c 10"
-					"-C 'Alo Danya'"
-					"-d 5"
-					"-D 'DEBECH'"
-					"-m 60"
-				];
-			};
-			mako = {
-				enable = true;
-				settings = {
-					layer = "overlay";
-					"default-timeout" = 5000;
-					"ignore-timeout" = 1;
-				};
-			};
-		};
-
-		wayland.windowManager.hyprland = {
+		wayland.windowManager.hyprland = let
+			hyprPkgs = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system};
+		in {
 			enable = true;
+			package = hyprPkgs.hyprland;
+			portalPackage = hyprPkgs.xdg-desktop-portal-hyprland;
 			# package = inputs.unstable.outputs.legacyPackages."x86_64-linux".hyprland;
 			configType = "hyprlang";
 			systemd.enable = true;

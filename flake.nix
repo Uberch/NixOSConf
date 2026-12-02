@@ -31,6 +31,7 @@
 		};
 
 		# Other
+		hyprland.url = "github:hyprwm/Hyprland/v0.55.4";
 		home-manager = {
 			url = "github:nix-community/home-manager/release-26.05";
 			inputs.nixpkgs.follows = "nixpkgs";

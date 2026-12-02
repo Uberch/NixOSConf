@@ -1,5 +1,5 @@
 _: {
-	flake.homeModules.hyprlandRofi = { lib, config, ... }: {
+	flake.homeModules.rofi = { lib, config, ... }: {
 		programs.rofi = {
 			enable = true;
 			font = lib.mkForce "Fira Sans 11";

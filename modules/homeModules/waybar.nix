@@ -1,5 +1,8 @@
 _: {
-	flake.homeModules.hyprlandWaybar = {
+	flake.homeModules.waybar = { pkgs, ... }: {
+		home.packages = with pkgs; [
+			pavucontrol
+		];
 		programs.waybar = {
 			enable = true;
 			systemd = {
@@ -22,25 +25,15 @@ _: {
 						"bluetooth"
 					];
 					modules-center = [
-						"hyprland/workspaces"
 					];
 					modules-right = [
 						"pulseaudio"
 						"group/hardware"
-						"hyprland/language"
 						"battery"
 					];
 
 					# Module definitions
 					# General
-					"hyprland/workspaces" = {
-						active-only = false;
-						all-outputs = true;
-						format = "{name}";
-						persistent-workspaces = {
-							"*" = 10;
-						};
-					};
 					"clock" = {
 						"format" = "{:%H:%M %a %d.%m}";
 						# "on-click" = "flatpak run com.ml4w.calendar",
@@ -106,9 +99,6 @@ _: {
 						path = "/";
 						# on-click = "~/.config/ml4w/settings/system-monitor.sh";
 					};
-					"hyprland/language" = {
-						format = "Kbd {short}";
-					};
 					# Battery
 					"battery" = {
 						"states" = {
@@ -133,6 +123,18 @@ _: {
 							"default" = ["" " " " "];
 						};
 						"on-click" = "pavucontrol";
+					};
+					# Hyprland
+					"hyprland/workspaces" = {
+						active-only = false;
+						all-outputs = true;
+						format = "{name}";
+						persistent-workspaces = {
+							"*" = 10;
+						};
+					};
+					"hyprland/language" = {
+						format = "Kbd {short}";
 					};
 				};
 			};
