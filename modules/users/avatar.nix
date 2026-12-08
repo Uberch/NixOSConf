@@ -24,7 +24,6 @@
 			bash
 			ranger
 			stylix
-			tmux
 		];
 		home = let
 			username = "avatar";

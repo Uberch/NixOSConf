@@ -13,7 +13,6 @@
 		imports = with self.homeModules; [
 			ranger
 			stylix
-			tmux
 		];
 		home = let
 			username = "root";

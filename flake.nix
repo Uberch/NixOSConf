@@ -3,7 +3,7 @@
 
 	inputs = {
 		# Packages
-		nixpkgs.url = "github:nixos/nixpkgs/release-26.05";
+		nixpkgs.url = "github:nixos/nixpkgs/release-26.11";
 		unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
 		# Repo structure
@@ -33,11 +33,11 @@
 		# Other
 		hyprland.url = "github:hyprwm/Hyprland/v0.55.4";
 		home-manager = {
-			url = "github:nix-community/home-manager/release-26.05";
+			url = "github:nix-community/home-manager/release-26.11";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 		stylix = {
-			url = "github:nix-community/stylix/release-26.05";
+			url = "github:nix-community/stylix/release-26.11";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 		disko = {
@@ -61,7 +61,7 @@
 				(import-tree ./modules)
 			];
 			perSystem = _: {
-				packages.iso = inputs.self.nixosConfigurations.iso.config.system.build.isoImage;
+				packages.iso = inputs.self.nixosConfigurations.iso.config.system.build.diskoImages;
 			};
 		};
 }

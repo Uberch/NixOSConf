@@ -9,18 +9,27 @@
 			inputs.disko.nixosModules.disko
 
 			bash
+			broadcom
 			git
 			pkgs
 			kanata
 			neovim
+			networking
 			tmux
 			experimental
 		];
 	};
 
-	flake.nixosModules.iso = { pkgs, lib, ... }: {
+	flake.nixosModules.iso = { pkgs, ... }: {
 		imports = [
 			self.diskoConfigurations.iso
+		];
+
+		networking.hostName = "iso";
+		system.stateVersion = "26.11";
+
+		environment.systemPackages = [
+			pkgs.disko
 		];
 
 		disko.enableConfig = false;
@@ -37,6 +46,7 @@
 				options = [ "umask=0077" ];
 			};
 		};
+
 		boot = {
 			loader = {
 				systemd-boot.enable = true;
@@ -56,7 +66,9 @@
 		};
 
 		services = {
-			journald.extraConfig = "Storage=volatile";
+			journald.settings.Journal = {
+				Storage = "volatile";
+			};
 			getty.autologinUser = "nixos";
 			xserver.xkb = {
 				layout = "us";
@@ -113,16 +125,6 @@
 				set -o vi
 			'';
 		};
-		networking = {
-			hostName = "iso";
-			networkmanager.enable = lib.mkForce false;
-			wireless.enable = true;
-		};
-		system.stateVersion = "26.05";
-
-		environment.systemPackages = [
-			pkgs.disko
-		];
 	};
 }
 

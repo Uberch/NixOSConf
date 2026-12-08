@@ -2,8 +2,8 @@ _: {
 	flake.homeModules.rofi = { lib, config, ... }: {
 		programs.rofi = {
 			enable = true;
-			font = lib.mkForce "Fira Sans 11";
-			extraConfig = {
+			settings = {
+				font = lib.mkForce "Fira Sans 11";
 				modi = "drun,filebrowser,window,run";
 				show-icons = true;
 				icon-theme = "kora";

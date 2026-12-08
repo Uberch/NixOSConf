@@ -12,6 +12,7 @@
 
 			amnezia
 			bash
+			broadcom
 			git
 			kanata
 			neovim
@@ -26,7 +27,7 @@
 
 	flake.nixosModules.circus = { pkgs, ... }: {
 		networking.hostName = "circus";
-		# Bootloader.
+
 		boot.loader = {
 			systemd-boot.enable = true;
 			efi.canTouchEfiVariables = true;
@@ -45,6 +46,7 @@
 				autologinOnce = true;
 			};
 		};
+
 		hardware = {
 			graphics.enable = true;
 			nvidia = {

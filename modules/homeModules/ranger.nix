@@ -1,5 +1,5 @@
 _: {
-	flake.homeModules.ranger = { pkgs, ... }: {
+	flake.homeModules.ranger = {
 		programs.ranger = {
 			# Enable package configuration
 			enable = true;
@@ -11,6 +11,16 @@ _: {
 				}
 				{
 					condition = "mime ^image, X, has firefox";
+					command = "firefox -- \"$@\"";
+				}
+
+				# Labels
+				{
+					condition = "label editor";
+					command = "$EDITOR -- \"$@\"";
+				}
+				{
+					condition = "label browser";
 					command = "firefox -- \"$@\"";
 				}
 

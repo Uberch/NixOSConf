@@ -34,7 +34,6 @@
 			ranger
 			ssh
 			stylix
-			tmux
 		];
 		programs.home-manager.enable = true;
 		home = let
