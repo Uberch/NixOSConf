@@ -5,8 +5,7 @@
 			circus
 
 			root
-			uber
-			sops-ssh
+			joker
 
 			inputs.home-manager.nixosModules.default
 
@@ -22,6 +21,7 @@
 			tmux
 			utils
 			pipewire
+			pkgs
 		];
 	};
 
@@ -42,7 +42,7 @@
 				};
 			};
 			getty = {
-				autologinUser = "uber";
+				autologinUser = "joker";
 				autologinOnce = true;
 			};
 		};
@@ -60,7 +60,7 @@
 
 		environment.systemPackages = with pkgs; [
 			firefox-bin
-			vesctop
+			vesktop
 			prismlauncher
 		];
 	};

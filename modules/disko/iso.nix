@@ -1,7 +1,7 @@
 _: {
 	flake.diskoConfigurations.iso = {
 		disko.devices.disk.main = {
-			imageSize = "8G";
+			imageSize = "4G";
 			type = "disk";
 			content = {
 				type = "gpt";

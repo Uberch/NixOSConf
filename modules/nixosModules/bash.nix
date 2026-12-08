@@ -21,7 +21,8 @@ _: {
 				rbt = "reboot";
 
 				# Nix-related
-				nixbuild = "sudo nixos-rebuild switch --flake ${flake_path}";
+				nixswitch = "sudo nixos-rebuild switch --flake ${flake_path}";
+				nixbuild = "sudo nixos-rebuild build --flake ${flake_path}";
 				nixtest = "sudo nixos-rebuild test --flake ${flake_path}";
 				nixboot = "sudo nixos-rebuild boot --flake ${flake_path}";
 				nixiso = ''

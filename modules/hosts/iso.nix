@@ -35,15 +35,25 @@
 		disko.enableConfig = false;
 		fileSystems = {
 			"/" = {
-				device = "/dev/disk/by-partlabel/disk-main-root";
-				fsType = "ext4";
-				options = [ "noatime" "nodiratime" "commit=60" ];
-
+				device = "none";
+				fsType = "tmpfs";
+				options = [ "defaults" "size=8G" "mode=755" ];
 			};
 			"/boot" = {
 				device = "/dev/disk/by-partlabel/disk-main-ESP";
 				fsType = "vfat";
 				options = [ "umask=0077" ];
+			};
+			"/nix" = {
+				device = "/dev/disk/by-partlabel/disk-main-root";
+				fsType = "ext4";
+				neededForBoot = true;
+				options = [ "noatime" "nodiratime" "commit=60" ];
+			};
+			"/home" = {
+				device = "/nix/persist/home";
+				fsType = "none";
+				options = [ "bind" ];
 			};
 		};
 
