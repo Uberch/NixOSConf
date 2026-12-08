@@ -6,7 +6,7 @@
 				"tailscale-env" = {
 					path = "/run/secrets/tailscale-env";
 					content = ''
-						TS_LOGIN_SERVER="${config.sops.placeholder.headscaleUrl}"
+						TS_LOGIN_SERVER="https://headscale.${config.sops.placeholder.vpsIp}"
 					'';
 				};
 			};

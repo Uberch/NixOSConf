@@ -3,20 +3,12 @@ _: {
 		programs = {
 			steam = {
 				enable = true;
-				gamescopeSession.enable = true;
+				gamescopeSession.enable = false;
 				extraCompatPackages = with pkgs; [
 					proton-ge-bin
 				] ;
 			};
 			gamemode.enable = true;
-			gamescope = {
-				enable = true;
-				capSysNice = true;
-			};
-		};
-		environment = {
-			sessionVariables.STEAM_EXTRA_COMPAT_TOOLS_PATHS =
-				"/home/uber/.steam/root/compatibilitytools.d";
 		};
 	};
 }

@@ -28,12 +28,6 @@ _: {
 					focus_on_close = 1;
 					touchpad.disable_while_typing = false;
 				};
-				device = [
-					{
-						name = "elan260b:00-04f3:31dc-touchpad";
-						enabled = false;
-					}
-				];
 			};
 		};
 

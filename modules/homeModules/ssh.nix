@@ -27,7 +27,7 @@
 					content = ''
 						Host vps
 							HostName ${plchldr.vpsIp}
-							User avatar
+							User root
 							IdentityFile ${config.sops.templates."ssh_id_vps".path}
 					'';
 				};

@@ -14,8 +14,6 @@
 
 			secrets = {
 				vpsIp = {};
-				headscaleUrl = {};
-				headscalePort = {};
 				headscaleKey = {};
 
 				wifi_env = {

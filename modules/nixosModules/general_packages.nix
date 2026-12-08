@@ -6,7 +6,6 @@ _: {
 			git
 			ranger
 			tmux
-			# TBD
 		];
 	};
 }
