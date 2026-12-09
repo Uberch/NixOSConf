@@ -21,7 +21,7 @@
 		};
 	};
 
-	flake.homeModules.uber = { pkgs, ... }: {
+	flake.homeModules.uber = {
 		imports = with self.homeModules; [
 			hyprland
 			bash
@@ -41,10 +41,6 @@
 			sessionVariables = {
 				EDITOR = "nvim";
 			};
-			packages = with pkgs; [
-				telegram-desktop
-				# obsidian
-			];
 		};
 	};
 }

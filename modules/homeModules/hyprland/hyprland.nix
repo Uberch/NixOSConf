@@ -8,12 +8,14 @@
 			hyprKeymaps
 			hyprMisc
 			hyprWaybar
+			hyprWindowrules
 			rofi
 			utils
 		];
 		home.packages = with pkgs; [
 			brightnessctl
 			playerctl
+			telegram-desktop
 		];
 
 		programs.bash.bashrcExtra = ''
@@ -49,10 +51,10 @@
 
 				exec-once = [
 					"hyprlock -q --immediate-render"
-					"[workspace 1 silent] Telegram"
-					"[workspace 2 silent] firefox"
-					"[workspace 7 silent] kitty"
-					"[workspace 4 silent] thunderbird"
+					"Telegram"
+					"firefox"
+					"thunderbird"
+					"[workspace 7 silent, fullscreen] kitty"
 				];
 
 				monitor = [

@@ -15,7 +15,6 @@
 				"hyprlock -q --immediate-render"
 				"Telegram"
 				"firefox"
-				"kitty"
 				"Steam"
 				"vesktop"
 			];
