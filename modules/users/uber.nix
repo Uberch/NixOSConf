@@ -34,6 +34,7 @@
 			ranger
 			ssh
 			stylix
+			tmux
 		];
 		programs.home-manager.enable = true;
 		home = let
@@ -46,7 +47,7 @@
 			};
 			packages = with pkgs; [
 				telegram-desktop
-				obsidian
+				# obsidian
 			];
 		};
 	};

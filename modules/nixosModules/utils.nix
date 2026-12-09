@@ -1,11 +1,15 @@
 { self, ... }: {
 	flake.nixosModules = {
-		utils = { pkgs, ...}: {
+		utils = { pkgs, lib, ...}: {
 			imports = [ self.nixosModules.experimental ];
 			services.dbus.implementation = "dbus";
-			hardware.graphics = {
+			hardware.graphics = let
+				hyprPkgs = self.inputs.hyprland.inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+			in {
 				enable = true;
 				enable32Bit = true;
+				package = lib.mkForce hyprPkgs.mesa;
+				package32 = lib.mkForce hyprPkgs.pkgsi686Linux.mesa;
 			};
 
 			time.timeZone = "Europe/Moscow";

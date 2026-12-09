@@ -61,7 +61,10 @@
 				(import-tree ./modules)
 			];
 			perSystem = _: {
-				packages.iso = inputs.self.nixosConfigurations.iso.config.system.build.diskoImages;
+				packages = {
+					iso = inputs.self.nixosConfigurations.iso.config.system.build.diskoImages;
+					iso-minimal = inputs.self.nixosConfigurations.iso-minimal.config.system.build.images.iso-installer;
+				};
 			};
 		};
 }
