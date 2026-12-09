@@ -20,8 +20,7 @@
 
 	flake.homeModules.joker = {
 		imports = with self.homeModules; [
-			hyprland
-			hyprInputGame
+			hyprlandDesk
 			bash
 			kitty
 			ranger

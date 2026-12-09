@@ -1,5 +1,5 @@
 _: {
-	flake.homeModules.hyprHyprshot = {
+	flake.homeModules.hyprShot = {
 		programs.hyprshot = {
 			enable = true;
 			saveLocation = "~/images";

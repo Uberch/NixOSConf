@@ -24,7 +24,6 @@
 	flake.homeModules.uber = { pkgs, ... }: {
 		imports = with self.homeModules; [
 			hyprland
-			hyprInputWork
 			bash
 			kitty
 			nvf

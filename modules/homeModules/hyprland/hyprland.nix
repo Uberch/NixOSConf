@@ -1,15 +1,14 @@
 { self, inputs, ... }: {
 	flake.homeModules.hyprland = { pkgs, ... }: {
 		imports = with self.homeModules; [
-			hyprHyprlock
-			hyprHyprpaper
-			hyprHyprshot
+			hyprLock
+			hyprPaper
+			hyprShot
 			hyprInput
 			hyprKeymaps
 			hyprMisc
-			hyprWindowrules
+			hyprWaybar
 			rofi
-			waybar
 			utils
 		];
 		home.packages = with pkgs; [
@@ -35,14 +34,6 @@
 			configType = "hyprlang";
 			systemd.enable = true;
 			settings = {
-				exec-once = [
-					"hyprlock -q --immediate-render"
-					"Telegram"
-					"firefox"
-					"kitty"
-					"thunderbird"
-				];
-
 				general = {
 					border_size = 3;
 					gaps_in = 3;
@@ -55,6 +46,14 @@
 					no_update_news = true;
 					no_donation_nag = true;
 				};
+
+				exec-once = [
+					"hyprlock -q --immediate-render"
+					"[workspace 1 silent] Telegram"
+					"[workspace 2 silent] firefox"
+					"[workspace 7 silent] kitty"
+					"[workspace 4 silent] thunderbird"
+				];
 
 				monitor = [
 					"eDP-1, preferred, 0x0, 1"
