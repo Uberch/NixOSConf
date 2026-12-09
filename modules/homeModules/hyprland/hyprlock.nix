@@ -1,5 +1,5 @@
 _: {
-	flake.homeModules.hyprlandHyprlock = {lib, ...}: {
+	flake.homeModules.hyprHyprlock = {lib, ...}: {
 		programs.hyprlock = {
 			enable = true;
 			sourceFirst = true;

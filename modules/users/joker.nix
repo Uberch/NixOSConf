@@ -7,6 +7,7 @@
 			extraGroups = [
 				"networkmanager"
 				"wheel"
+				"input"
 			];
 		};
 		home-manager = {
@@ -20,7 +21,7 @@
 	flake.homeModules.joker = {
 		imports = with self.homeModules; [
 			hyprland
-			hyprlandInputGame
+			hyprInputGame
 			bash
 			kitty
 			ranger

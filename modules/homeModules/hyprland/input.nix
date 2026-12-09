@@ -1,6 +1,6 @@
 _: {
 	flake.homeModules = {
-		hyprlandInput = {lib, ...}: {
+		hyprInput = {lib, ...}: {
 			wayland.windowManager.hyprland.settings = {
 				input = {
 					kb_layout = "us,ru";
@@ -20,7 +20,7 @@ _: {
 			};
 		};
 
-		hyprlandInputGame = {
+		hyprInputGame = {
 			wayland.windowManager.hyprland.settings={
 				input = {
 					follow_mouse = 1;
@@ -31,7 +31,7 @@ _: {
 			};
 		};
 
-		hyprlandInputWork = {
+		hyprInputWork = {
 			wayland.windowManager.hyprland.settings.input = {
 				follow_mouse = 3;
 				mouse_refocus = true;

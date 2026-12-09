@@ -1,5 +1,5 @@
 _: {
-	flake.homeModules.hyprlandHyprpaper = {
+	flake.homeModules.hyprHyprpaper = {
 		services.hyprpaper = {
 			enable = true;
 			settings = {

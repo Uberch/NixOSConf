@@ -2,27 +2,29 @@
 	flake = {
 		nixosModules.sops-ssh = { config, ... }: {
 			imports = [ self.nixosModules.sops-base ];
+			home-manager.extraSpecialArgs.sopsTemplates = config.sops.templates;
 			sops.templates = let
 				plchldr = config.sops.placeholder;
+				username = "uber";
 			in {
 				"ssh_id_github" = {
-					owner = "uber";
+					owner = username;
 					path = "/run/secrets/ssh_id_github";
 					content = plchldr.sshk_github;
 				};
 				"ssh_id_archive" = {
-					owner = "uber";
+					owner = username;
 					path = "/run/secrets/ssh_id_archive";
 					content = plchldr.sshk_archive;
 				};
 				# Own VPS
 				"ssh_id_vps" = {
-					owner = "uber";
+					owner = username;
 					path = "/run/secrets/ssh_id_vps";
 					content = plchldr.sshk_vps;
 				};
 				"ssh-vps-config" = {
-					owner = "uber"; 
+					owner = username; 
 					path = "/run/secrets/ssh-vps-config";
 					content = ''
 						Host vps

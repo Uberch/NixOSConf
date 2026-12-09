@@ -13,9 +13,6 @@
 		};
 		home-manager = {
 			useGlobalPkgs = true;
-			extraSpecialArgs = { 
-				sopsTemplates = config.sops.templates; # config берется из внешнего модуля NixOS
-			};
 			users.uber = {
 				imports = [
 					self.homeModules.uber
@@ -27,7 +24,7 @@
 	flake.homeModules.uber = { pkgs, ... }: {
 		imports = with self.homeModules; [
 			hyprland
-			hyprlandInputWork
+			hyprInputWork
 			bash
 			kitty
 			nvf

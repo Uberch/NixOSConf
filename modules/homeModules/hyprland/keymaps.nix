@@ -1,5 +1,5 @@
 _: {
-	flake.homeModules.hyprlandKeymaps = { lib, config, pkgs, ... }: {
+	flake.homeModules.hyprKeymaps = { lib, config, pkgs, ... }: {
 		wayland.windowManager.hyprland = {
 			submaps = {
 				# Submap for resizing and managing layout

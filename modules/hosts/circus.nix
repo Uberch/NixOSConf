@@ -6,6 +6,7 @@
 
 			root
 			joker
+			sops-base
 
 			inputs.home-manager.nixosModules.default
 

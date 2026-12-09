@@ -1,13 +1,13 @@
 { self, inputs, ... }: {
 	flake.homeModules.hyprland = { pkgs, ... }: {
 		imports = with self.homeModules; [
-			hyprlandHyprlock
-			hyprlandHyprpaper
-			hyprlandHyprshot
-			hyprlandInput
-			hyprlandKeymaps
-			hyprlandMisc
-			hyprlandWindowrules
+			hyprHyprlock
+			hyprHyprpaper
+			hyprHyprshot
+			hyprInput
+			hyprKeymaps
+			hyprMisc
+			hyprWindowrules
 			rofi
 			waybar
 			utils

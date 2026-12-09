@@ -1,5 +1,5 @@
 _: {
-	flake.homeModules.hyprlandWindowrules = {
+	flake.homeModules.hyprWindowrules = {
 		wayland.windowManager.hyprland.settings.windowrule = [
 			{
 				name = "telegram";
