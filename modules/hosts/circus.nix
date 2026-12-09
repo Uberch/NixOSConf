@@ -14,7 +14,7 @@
 			bash
 			broadcom
 			git
-			kanata
+			# kanata
 			neovim
 			networking
 			stylix

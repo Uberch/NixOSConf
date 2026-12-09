@@ -1,5 +1,8 @@
 _: {
 	flake.nixosModules.steam = { pkgs, ... }: {
+		environment.systemPackages = [
+			pkgs.mangohud
+		];
 		programs = {
 			steam = {
 				enable = true;

@@ -15,12 +15,13 @@
 				"hyprlock -q --immediate-render"
 				"Telegram"
 				"firefox"
-				"Steam"
+				"steam"
+				"[workspace 5 silent] AmneziaVPN"
 				"vesktop"
 			];
 
 			monitor = [
-				"HDMI-A-1, preferred, 0x0, 1"
+				"HDMI-A-1, 1920x1080@144, 0x0, 1"
 			];
 
 			workspace = [

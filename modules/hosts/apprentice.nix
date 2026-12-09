@@ -19,7 +19,6 @@
 			neovim
 			networking
 			stylix
-			steam
 			# tailscale
 			tmux
 			utils

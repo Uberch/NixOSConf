@@ -54,6 +54,7 @@
 					"Telegram"
 					"firefox"
 					"thunderbird"
+					"[workspace 5 silent] AmneziaVPN"
 					"[workspace 7 silent, fullscreen] kitty"
 				];
 
