@@ -10,7 +10,8 @@
 
 			inputs.home-manager.nixosModules.default
 
-			amnezia
+			throne
+
 			bash
 			broadcom
 			git

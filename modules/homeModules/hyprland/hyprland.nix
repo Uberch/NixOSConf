@@ -22,6 +22,7 @@
 			set -o vi
 			clear
 			if [ "$(tty)" = "/dev/tty1" ]; then
+				sleep 1
 				exec start-hyprland
 			fi
 		'';
