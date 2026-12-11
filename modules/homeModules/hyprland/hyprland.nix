@@ -56,6 +56,7 @@
 					"firefox"
 					"thunderbird"
 					"[workspace 5 silent] AmneziaVPN"
+					"[workspace 5 silent] Throne"
 					"[workspace 7 silent, fullscreen] kitty"
 				];
 

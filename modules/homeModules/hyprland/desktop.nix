@@ -17,6 +17,7 @@
 				"firefox"
 				"steam"
 				"[workspace 5 silent] AmneziaVPN"
+				"[workspace 5 silent] Throne"
 				"vesktop"
 			];
 

@@ -50,7 +50,7 @@
 		};
 
 		systemd.services.kanata-homeMods = {
-			WantedBy = lib.mkForce [ ];
+			wantedBy = lib.mkForce [ ];
 		};
 
 		hardware = {
