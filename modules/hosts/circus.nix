@@ -15,7 +15,7 @@
 			bash
 			broadcom
 			git
-			# kanata
+			kanata
 			neovim
 			networking
 			stylix
@@ -27,7 +27,7 @@
 		];
 	};
 
-	flake.nixosModules.circus = { pkgs, ... }: {
+	flake.nixosModules.circus = { pkgs, lib, ... }: {
 		networking.hostName = "circus";
 
 		boot.loader = {
@@ -49,10 +49,13 @@
 			};
 		};
 
+		systemd.services.kanata-homeMods = {
+			WantedBy = lib.mkForce [ ];
+		};
+
 		hardware = {
 			graphics.enable = true;
 			nvidia = {
-				modesetting.enable = true;
 				open = false;
 				nvidiaSettings = true;
 			};
