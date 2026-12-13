@@ -22,7 +22,7 @@
 			set -o vi
 			clear
 			if [ "$(tty)" = "/dev/tty1" ]; then
-				sleep 1
+				sleep 3
 				exec start-hyprland
 			fi
 		'';
@@ -55,9 +55,9 @@
 					"Telegram"
 					"firefox"
 					"thunderbird"
-					"[workspace 5 silent] AmneziaVPN"
-					"[workspace 5 silent] Throne"
-					"[workspace 7 silent, fullscreen] kitty"
+					"AmneziaVPN"
+					"Throne"
+					"kitty"
 				];
 
 				monitor = [

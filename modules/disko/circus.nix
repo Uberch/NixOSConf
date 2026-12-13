@@ -42,7 +42,6 @@ _: {
 								type = "filesystem";
 								format = "ext4";
 								mountpoint = "/home";
-								mountOptions = [ "nofail" ];
 							};
 						};
 					};

@@ -57,6 +57,7 @@
 			graphics.enable = true;
 			nvidia = {
 				open = false;
+				branch = "stable";
 				nvidiaSettings = true;
 			};
 		};

@@ -3,6 +3,7 @@
 		utils = { pkgs, lib, ...}: {
 			imports = [ self.nixosModules.experimental ];
 			services.dbus.implementation = "dbus";
+
 			hardware.graphics = let
 				hyprPkgs = self.inputs.hyprland.inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 			in {

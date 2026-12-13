@@ -15,10 +15,10 @@
 				"hyprlock -q --immediate-render"
 				"Telegram"
 				"firefox"
-				"steam"
-				"[workspace 5 silent] AmneziaVPN"
-				"[workspace 5 silent] Throne"
 				"vesktop"
+				"steam"
+				"AmneziaVPN"
+				"Throne"
 			];
 
 			monitor = [

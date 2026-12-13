@@ -22,12 +22,9 @@ _: {
 
 				# Nix-related
 				nixswitch = "sudo nixos-rebuild switch --flake ${flake_path}";
-				nixbuild = "sudo nixos-rebuild build --flake ${flake_path}";
 				nixtest = "sudo nixos-rebuild test --flake ${flake_path}";
 				nixboot = "sudo nixos-rebuild boot --flake ${flake_path}";
-				nixiso = ''
-					sudo nix run github:nix-community/disko#disko-install -- --flake ${flake_path}#iso --disk main
-				'';
+				nixbuild = "sudo nixos-rebuild dry-build --flake";
 				
 				# Git
 				g = "git";

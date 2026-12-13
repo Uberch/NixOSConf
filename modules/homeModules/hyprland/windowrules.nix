@@ -26,9 +26,27 @@ _: {
 				fullscreen = "on";
 			}
 			{
+				name = "amnezia";
+				"match:class" = "";
+				workspace = "5 silent";
+				fullscreen = "off";
+			}
+			{
+				name = "throne";
+				"match:class" = "Throne";
+				workspace = "5 silent";
+				fullscreen = "on";
+			}
+			{
 				name = "steam";
 				"match:class" = "steam";
 				workspace = "4 silent";
+				fullscreen = "on";
+			}
+			{
+				name = "term";
+				"match:class" = "kitty";
+				workspace = "7";
 				fullscreen = "on";
 			}
 		];

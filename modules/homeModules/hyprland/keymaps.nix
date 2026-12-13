@@ -59,16 +59,7 @@ _: {
 					", XF86AudioMute, exec, wpctl set-mute @DEFAULT_SINK@ toggle"
 					", XF86AudioMicMute, exec, wpctl set-mute @DEFAULT_SOURCE@ toggle"
 				];
-				bind = let
-					mkMenu = menu: let
-						configFile = builtins.toFile "config.yaml"
-							(lib.generators.toYAML {} {
-								inherit menu;
-							});
-						in pkgs.writeShellScriptBin "my-menu" ''
-							exec ${lib.getExe pkgs.wlr-which-key} ${configFile}
-						'';
-				in [
+				bind = [
 					# Worspace navigation
 					"$sup, 1, workspace, 1"
 					"$sup, 2, workspace, 2"
@@ -97,28 +88,7 @@ _: {
 
 					# Applications
 					"$sup, $ret, exec, kitty"
-					("$sup, D, exec," + lib.getExe (mkMenu [
-						{
-							key = "f";
-							desc = "Firefox";
-							cmd = "firefox";
-						}
-						{
-							key = "t";
-							desc = "Telegram";
-							cmd = "Telegram";
-						}
-						{
-							key = "o";
-							desc = "Obsidian";
-							cmd = "obsidian";
-						}
-						{
-							key = "s";
-							desc = "Search application";
-							cmd = "rofi -show drun -replace -i";
-						}
-					]))
+					"$sup, D, exec, rofi -show drun -replace -i"
 					"$sup $sft, S, exec, hyprshot -m region -z -s -o ${config.home.homeDirectory}/images -f screenshot.png"
 					"$sup $sft, D, exec, hyprlock"
 					"$sup $sft, W, exec, ~/.config/waybar/launch.sh"
