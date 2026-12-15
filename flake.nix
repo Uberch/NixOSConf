@@ -20,7 +20,7 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
-		# Minecraft servers (Yay)
+		# Gaming (Yay)
 		nix-minecraft = {
 			url = "github:Infinidoge/nix-minecraft";
 			inputs.nixpkgs.follows = "nixpkgs";
@@ -29,6 +29,7 @@
 			url = "github:snylonue/nix-forge";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
+		proton-imdb.url = "github:Uberch/ProtonIMDB";
 
 		# Other
 		hyprland.url = "github:hyprwm/Hyprland/v0.55.4";

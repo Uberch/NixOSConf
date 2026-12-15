@@ -44,7 +44,7 @@
 		in {
 			image.monitor = lib.mkForce monitor;
 			input-field.monitor = lib.mkForce monitor;
-			lable = lib.mkForce [
+			label = lib.mkForce [
 				{
 					inherit monitor;
 					text = "$LAYOUT";
