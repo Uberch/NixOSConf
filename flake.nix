@@ -29,7 +29,7 @@
 			url = "github:snylonue/nix-forge";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
-		proton-imdb.url = "github:Uberch/ProtonIMDB";
+		proton-lmdb.url = "github:Uberch/ProtonLMDB";
 
 		# Other
 		hyprland.url = "github:hyprwm/Hyprland/v0.55.4";

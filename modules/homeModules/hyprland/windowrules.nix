@@ -26,21 +26,27 @@ _: {
 				fullscreen = "on";
 			}
 			{
+				name = "steam";
+				"match:class" = "steam";
+				workspace = "4 silent";
+				fullscreen = "on";
+			}
+			{
+				name = "minecraft";
+				"match:class" = "org.prismlauncher.PrismLauncher";
+				workspace = "5 silent";
+				fullscreen = "on";
+			}
+			{
 				name = "amnezia";
 				"match:class" = "";
-				workspace = "5 silent";
+				workspace = "6 silent";
 				fullscreen = "off";
 			}
 			{
 				name = "throne";
 				"match:class" = "Throne";
-				workspace = "5 silent";
-				fullscreen = "on";
-			}
-			{
-				name = "steam";
-				"match:class" = "steam";
-				workspace = "4 silent";
+				workspace = "6 silent";
 				fullscreen = "on";
 			}
 			{
