@@ -735,11 +735,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797324045,
-        "narHash": "sha256-VZYwlkktoH8U3k4j2goaIYoPppmdXg+1k4Xse5dhZVc=",
+        "lastModified": 1797347572,
+        "narHash": "sha256-4FLftHxFRvcBa3TG4KiU8GbSNMGgAgRTT5BVP/57xnw=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "cfce1d38ae5899893cc221b16bd4d525bbb9bdd8",
+        "rev": "d429c83daf8aca6ad392199eb4fb41d37c3a5cfd",
         "type": "github"
       },
       "original": {
@@ -767,11 +767,11 @@
     },
     "nixpkgs_4": {
       "locked": {
-        "lastModified": 1797324045,
-        "narHash": "sha256-VZYwlkktoH8U3k4j2goaIYoPppmdXg+1k4Xse5dhZVc=",
+        "lastModified": 1797330049,
+        "narHash": "sha256-SLcNXthx/POOy9VnQ0bF5uYRz3e6WL+MZzaslFSGesA=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "cfce1d38ae5899893cc221b16bd4d525bbb9bdd8",
+        "rev": "1a164748c5d5451df848db85587cb879247d700a",
         "type": "github"
       },
       "original": {
@@ -875,14 +875,15 @@
     "proton-lmdb": {
       "inputs": {
         "nixpkgs": "nixpkgs_4",
-        "proton-wine-src": "proton-wine-src"
+        "proton-src": "proton-src",
+        "wine-src": "wine-src"
       },
       "locked": {
-        "lastModified": 1797325586,
-        "narHash": "sha256-zEiaVoV7e4f7mPNO8GEd5vr0dFiHFpV3z8vb7Xo5GsE=",
+        "lastModified": 1797357687,
+        "narHash": "sha256-N1DU9n+d3BiICeUqZMceQrGPQUEDh0wXAIAl+WGqMeg=",
         "owner": "Uberch",
         "repo": "ProtonLMDB",
-        "rev": "0a2a4c2a58d7c8f4174cb77452cc5e452ec2477d",
+        "rev": "dae3a057ecd170232536ba0510c04f7d28045ca8",
         "type": "github"
       },
       "original": {
@@ -891,20 +892,20 @@
         "type": "github"
       }
     },
-    "proton-wine-src": {
+    "proton-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795097332,
-        "narHash": "sha256-WULEMk5PjJQVz1dbERRpchlOdMWd1hrA7fItfh7C8HM=",
+        "lastModified": 1795179671,
+        "narHash": "sha256-5z2i3n6h0Rw0vOntw7p7+JMNHQ2cLosiwwBiobFdCK0=",
         "owner": "ValveSoftware",
-        "repo": "wine",
-        "rev": "957ac7cfa4f533fe995b3cccdddf9646b25f16f0",
+        "repo": "Proton",
+        "rev": "e78e12322b45bb31e95420a98d41e9aa13c2c07f",
         "type": "github"
       },
       "original": {
         "owner": "ValveSoftware",
         "ref": "proton_11.0",
-        "repo": "wine",
+        "repo": "Proton",
         "type": "github"
       }
     },
@@ -1107,17 +1108,34 @@
     },
     "unstable": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "lastModified": 1797189117,
+        "narHash": "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
         "type": "github"
       },
       "original": {
         "owner": "nixos",
         "ref": "nixos-unstable",
         "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "wine-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795097332,
+        "narHash": "sha256-WULEMk5PjJQVz1dbERRpchlOdMWd1hrA7fItfh7C8HM=",
+        "owner": "ValveSoftware",
+        "repo": "wine",
+        "rev": "957ac7cfa4f533fe995b3cccdddf9646b25f16f0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ValveSoftware",
+        "ref": "proton_11.0",
+        "repo": "wine",
         "type": "github"
       }
     },

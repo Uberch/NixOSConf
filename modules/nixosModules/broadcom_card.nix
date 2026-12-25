@@ -1,7 +1,7 @@
 _: {
 	flake.nixosModules.broadcom = { config, ... }: {
 		nixpkgs.config.permittedInsecurePackages = [
-			"broadcom-sta-6.30.223.271-63-6.18.67"
+			"broadcom-sta-6.30.223.271-63-6.18.68"
 		];
 
 		boot = {
