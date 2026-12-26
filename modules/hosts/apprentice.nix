@@ -25,6 +25,8 @@
 			tmux
 			utils
 			pipewire
+
+			ollama
 		];
 	};
 
