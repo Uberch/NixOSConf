@@ -1,39 +1,23 @@
 { self, ... }: {
-	flake.nixosModules = {
-		sops-tailscale = { config, ... }: {
-			imports = [ self.nixosModules.sops-base ];
-			sops.templates = {
-				"tailscale-env" = {
-					path = "/run/secrets/tailscale-env";
-					content = ''
-						TS_LOGIN_SERVER="https://headscale.${config.sops.placeholder.vpsIp}"
-					'';
-				};
-			};
+	flake.nixosModules.tailscale = { config, ... }: {
+		imports = [ self.nixosModules.sops-base ];
+		networking.firewall = {
+			enable = true;
+			trustedInterfaces = [ "tailscale0" ];
+			allowPing = true;
 		};
-
-		tailscale = { config, ... }: {
-			imports = [ self.nixosModules.sops-tailscale ];
-			networking.firewall = {
-				enable = true;
-				trustedInterfaces = [ "tailscale0" ];
-				allowPing = true;
-			};
-			services.tailscale = {
-				enable = true;
-				openFirewall = true;
-				authKeyFile = config.sops.secrets.headscaleKey.path;
-				extraUpFlags = [
-					"--accept-dns"
-					"--reset"
-				];
-				authKeyParameters ={
-					preauthorized = true;
-				};
-			};
-			systemd.services.tailscaled.serviceConfig.EnvironmentFile = [
-				config.sops.templates."tailscale-env".path
+		services.tailscale = {
+			enable = true;
+			openFirewall = true;
+			authKeyFile = config.sops.secrets.headscaleKey.path;
+			extraUpFlags = [
+				"--accept-dns"
+				"--reset"
+				# "--login-server 'https://headscale.${config.sops.placeholder.vpsIp}'"
 			];
+			authKeyParameters ={
+				preauthorized = true;
+			};
 		};
 	};
 }

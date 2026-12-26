@@ -20,13 +20,10 @@
 			neovim
 			networking
 			stylix
-			steam
-			# tailscale
+			tailscale
 			tmux
 			utils
 			pipewire
-
-			ollama
 		];
 	};
 

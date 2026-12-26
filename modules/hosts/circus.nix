@@ -20,6 +20,7 @@
 			networking
 			stylix
 			steam
+			tailscale
 			tmux
 			utils
 			pipewire
